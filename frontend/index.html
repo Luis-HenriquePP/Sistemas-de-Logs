@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sistema de Logs</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="container">
+<header>
+<div>
+<h1>Sistema de Logs</h1>
+<p class="subtitle">Monitore e gerencie os logs da aplicação.</p>
+</div>
+
+<div>
+<button id="refreshButton" class="secondary">Atualizar</button>
+<button id="resetButton" class="delete">Zerar Banco</button>
+</div>
+</header>
+
+<section class="panel">
+<div class="table-header">
+<div>
+<h2>Site monitorado</h2>
+<p class="subtitle">Cadastre o site que deseja monitorar.</p>
+</div>
+</div>
+
+<form id="siteForm">
+<div class="form-grid">
+<div>
+<label for="site-name">
+Nome do Site
+<input type="text" id="site-name" name="site-name" placeholder="Ex: Meu Site" required>
+</label>
+</div>
+
+<div>
+<label for="site-url">
+URL do Site
+<input type="url" id="site-url" name="site-url" placeholder="https://exemplo.com" required>
+</label>
+</div>
+</div>
+
+<button type="submit">Adicionar Site</button>
+</form>
+</section>
+
+<section class="panel">
+<div class="table-header">
+<div>
+<h2>Site selecionado</h2>
+<p class="subtitle">Escolha o site para visualizar os logs.</p>
+</div>
+
+<select id="siteSelect">
+<option value="">Todos os sites</option>
+</select>
+</div>
+</section>
+
+<section class="stats">
+<div class="card">
+<span>Total</span>
+<strong id="total">0</strong>
+</div>
+
+<div class="card">
+<span>INFO</span>
+<strong id="info">0</strong>
+</div>
+
+<div class="card">
+<span>WARN</span>
+<strong id="warn">0</strong>
+</div>
+
+<div class="card">
+<span>ERROR</span>
+<strong id="error">0</strong>
+</div>
+</section>
+
+<section class="panel">
+<div class="table-header">
+<div>
+<h2>Logs</h2>
+<p id="status">Carregando...</p>
+</div>
+
+<input id="search" class="search" placeholder="Pesquisar...">
+</div>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Nível</th>
+<th>Serviço</th>
+<th>Mensagem</th>
+<th>Data</th>
+<th></th>
+</tr>
+</thead>
+<tbody id="logs"></tbody>
+</table>
+</div>
+</section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
